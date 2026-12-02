@@ -15,6 +15,10 @@ RSpec.describe "elelem/shell" do
     expect(session.commands.names).to include("/login", "/logout")
   end
 
+  it "adds elelem-socket's --sock switch" do
+    expect(Elelem::Config.default.switches.keys.flatten).to include("--sock PATH")
+  end
+
   it "loads elelem-mcp" do
     expect(require("elelem/mcp")).to be(false)
   end

@@ -9,6 +9,7 @@ require "elelem/tools"
 require "elelem/mcp"
 require "elelem/skills"
 require "elelem/hub"
+require "elelem/socket"
 
 module Elelem
   module Shell

@@ -25,7 +25,7 @@ Gem::Specification.new do |spec|
   spec.executables = ["elelem-shell"]
   spec.require_paths = ["lib"]
 
-  spec.add_dependency "elelem", ">= 0.18", "< 1"
+  spec.add_dependency "elelem", ">= 0.20", "< 1"
   spec.add_dependency "elelem-anthropic", ">= 0.3", "< 1"
   spec.add_dependency "elelem-cerebras", ">= 0.1", "< 1"
   spec.add_dependency "elelem-cloudflare", ">= 0.1", "< 1"
@@ -40,5 +40,6 @@ Gem::Specification.new do |spec|
   spec.add_dependency "elelem-openrouter", ">= 0.1", "< 1"
   spec.add_dependency "elelem-server", ">= 0.2", "< 1"
   spec.add_dependency "elelem-skills", ">= 0.3", "< 1"
+  spec.add_dependency "elelem-socket", ">= 0.1", "< 1"
   spec.add_dependency "elelem-tools", ">= 0.3", "< 1"
 end
