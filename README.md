@@ -47,6 +47,8 @@ rvx elelem-shell
   elelem-github, elelem-groq, elelem-mistral, elelem-ollama, elelem-openai,
   elelem-openrouter
 - elelem-server, the `elelem-server` web UI
+- elelem-hub, for `/login` to an elelem hub
+- elelem-socket, for `elelem --sock PATH`
 
 ## What it leaves out
 
