@@ -21,9 +21,7 @@ elelem-skills loaded.
 ## Default provider
 
 Pick a provider with `-p NAME` or `ELELEM_PROVIDER`. With neither,
-`elelem-shell` runs llama when elelem-llama is installed, and demo when it is
-not. demo calls no model: it runs each prompt as a command. An API key never
-picks a provider.
+`elelem-shell` runs llama, a local model. An API key never picks a provider.
 
 A blank `ELELEM_PROVIDER` counts as unset. A plugin can replace the default:
 
@@ -49,12 +47,13 @@ rvx elelem-shell
 - elelem-server, the `elelem-server` web UI
 - elelem-hub, for `/login` to an elelem hub
 - elelem-socket, for `elelem --sock PATH`
+- elelem-llama, the default provider, which runs a local model
 
 ## What it leaves out
 
-- elelem-llama, elelem-ratatui, elelem-candle, elelem-ggml, elelem-llama2 and
+- elelem-ratatui, elelem-candle, elelem-ggml, elelem-llama2 and
   elelem-diffusion build native extensions at install time. Install them on
-  their own when you want them. https://elelem.sh/install installs elelem-llama.
+  their own when you want them.
 - elelem-evals runs evals against providers. It is for developing elelem.
 
 ## License

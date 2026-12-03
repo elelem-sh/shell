@@ -11,7 +11,7 @@ Gem::Specification.new do |spec|
   spec.summary = "elelem with its pure Ruby plugins and providers in one install."
   spec.description = "Installs elelem with the tools, mcp, skills, hub and server plugins and the " \
                      "anthropic, cerebras, cloudflare, gemini, github, groq, mistral, ollama, " \
-                     "openai and openrouter providers. Uses elelem-llama by default when it is installed."
+                     "openai and openrouter providers, and runs a local model with elelem-llama by default."
   spec.homepage = "https://elelem.sh"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 4.0.0"
@@ -41,6 +41,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency "elelem-github", ">= 0.1", "< 1"
   spec.add_dependency "elelem-groq", ">= 0.1", "< 1"
   spec.add_dependency "elelem-hub", ">= 0.1", "< 1"
+  spec.add_dependency "elelem-llama", ">= 0.12", "< 1"
   spec.add_dependency "elelem-mcp", ">= 0.2", "< 1"
   spec.add_dependency "elelem-mistral", ">= 0.1", "< 1"
   spec.add_dependency "elelem-ollama", ">= 0.2", "< 1"

@@ -44,13 +44,6 @@ RSpec.describe "exe/elelem-shell" do
     expect(output).to include("Usage: elelem-shell")
   end
 
-  it "runs the demo provider, saying so, when elelem-llama is not installed" do
-    output, error, status = run("@Gemfile", "ANTHROPIC_API_KEY" => "key")
-
-    expect(status).to be_success
-    expect(output + error).to include(Elelem::Shell::NOTICE, 'gemspec name: "elelem-shell"')
-  end
-
   it "runs elelem-llama by default, despite an API key" do
     with_llama("Elelem.configure { |config| config.provider(:llama) { raise 'llama ran' } }") do |llama|
       _, error, = run("hi", "ANTHROPIC_API_KEY" => "key", "RUBYLIB" => llama)
@@ -59,7 +52,7 @@ RSpec.describe "exe/elelem-shell" do
     end
   end
 
-  it "reports a broken elelem-llama instead of running the demo provider" do
+  it "reports a broken elelem-llama" do
     with_llama('require "elelem/missing"') do |llama|
       _, error, status = run("echo ran", "RUBYLIB" => llama)
 
