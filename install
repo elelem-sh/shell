@@ -284,7 +284,6 @@ model_in_use() {
 finish() {
   hint_old_install
   say "Uninstall: rm -rf $data $wrapper"
-  say "to use a hosted model, set its key and pick it, such as: elelem-shell -p anthropic"
   command=elelem-shell
   case ":$PATH:" in
     *":$bin:"*) ;;
