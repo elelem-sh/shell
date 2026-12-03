@@ -35,7 +35,7 @@ test_bare() {
     printf '#!/bin/sh\n# elelem.sh installer\n' >/root/.local/bin/elelem
     sh /install 2>&1 | tee /log
     [ ! -e /root/.local/bin/elelem ]
-    grep 'installing llama.cpp' /log
+    grep 'no model yet' /log
     $demo
     ANTHROPIC_API_KEY=x ELELEM_GGUF_MODEL=/x elelem-shell hi </dev/null 2>&1 | grep 'loading x'
   "
@@ -49,11 +49,9 @@ test_broken() {
     echo mine >/root/.local/bin/elelem
     sh /install 2>&1 | tee /log
     grep -x mine /root/.local/bin/elelem
-    grep 'installing llama.cpp' /log
     grep 'llama.cpp does not load on this system' /log
-    ! ls /root/.local/share/elelem/llama/* 2>/dev/null || exit 1
     $demo
-    elelem-shell hi </dev/null 2>&1 | grep 'elelem-llama is not available'
+    ELELEM_GGUF_MODEL=/x elelem-shell hi </dev/null 2>&1 | grep 'libstdc++'
     ! ELELEM_LOCAL=1 sh /install || exit 1
   "
 }
@@ -67,8 +65,10 @@ test_image() {
   podman rm -f "$name" >/dev/null 2>&1 || true
   run --name "$name" "$image" sh /without-compilers sh -euc "
     $(fetch_packages "$image")
+    mkdir -p /root/.local/share/elelem/llama/elelem-llama-0.11.0
     sh /install 2>&1 | tee /log
-    grep 'installing llama.cpp' /log
+    [ ! -e /root/.local/share/elelem/llama ]
+    grep 'no model yet' /log
     $demo
     $llama
     homes=\$(ls -d /root/.local/share/elelem/*/*)
@@ -76,7 +76,6 @@ test_image() {
     sh /install 2>&1 | tee /log
     echo \"rerun took \$((\$(date +%s) - started)) s\"
     [ \$((\$(date +%s) - started)) -lt 60 ]
-    ! grep 'installing llama.cpp' /log || exit 1
     [ \"\$homes\" = \"\$(ls -d /root/.local/share/elelem/*/*)\" ]
     $demo
     $llama

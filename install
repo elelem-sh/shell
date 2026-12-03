@@ -42,7 +42,7 @@ check_platform() {
   os=$(uname -s)
   case "$os" in
     Linux | Darwin) ;;
-    *) fail "only Linux and macOS are supported here; on Windows run: gem install --conservative elelem-shell elelem-llama, then run elelem-shell" ;;
+    *) fail "only Linux and macOS are supported here; on Windows run: gem install --conservative elelem-shell, then run elelem-shell" ;;
   esac
   arch=$(uname -m)
   case "$arch" in
@@ -185,14 +185,7 @@ install_shell() {
 
 gem_paths() {
   printf 'Gem.paths = { "GEM_HOME" => "%s", "GEM_PATH" => "%s" }' \
-    "$shell_home" "${llama_home:+$llama_home:}$shell_home:$default_dir"
-}
-
-previous_llama_home() {
-  [ -f "$wrapper" ] || return 0
-  previous=$(tr '":' '\n\n' <"$wrapper" | grep -F "$data/llama/elelem-llama-" | head -n 1)
-  [ -d "$previous" ] && echo "$previous"
-  return 0
+    "$shell_home" "$shell_home:$default_dir"
 }
 
 write_wrapper() {
@@ -208,11 +201,9 @@ EOF
 }
 
 remove_stale_homes() {
-  for home in "$data"/gems/* "$data"/llama/*; do
-    case "$home" in
-      "$shell_home" | "$llama_home") ;;
-      *) rm -rf "$home" ;;
-    esac
+  rm -rf "$data/llama"
+  for home in "$data"/gems/*; do
+    [ "$home" = "$shell_home" ] || rm -rf "$home"
   done
 }
 
@@ -226,44 +217,11 @@ skip_local_model() {
   warn "elelem-shell works without it: pick a hosted provider with -p, or fix this and run the installer again"
 }
 
-supports_llama() {
-  [ "$musl" = no ] && return 0
-  [ "$(uname -m)" = x86_64 ] && return 0
-  skip_local_model "the local model is skipped: llama.cpp is built for musl Linux (such as Alpine) on x86_64 only"
-  return 1
-}
-
 llama_loads() {
-  "$ruby" --disable=rubyopt -W0 -e "$(llama_home=$1 && gem_paths)"'
+  "$ruby" --disable=rubyopt -W0 -e "$(gem_paths)"'
     require "elelem/llama"
     Elelem::Llama::Provider.backend
   ' >/dev/null
-}
-
-has_llama() {
-  [ -d "$1" ] && llama_loads "$1"
-}
-
-fetch_llama() {
-  say "installing llama.cpp"
-  rm -rf "$1"
-  mkdir -p "$1"
-  install_gem "$1" "$1:$shell_home:$default_dir" elelem-llama "$2"
-}
-
-reject_llama() {
-  rm -rf "$1"
-  skip_local_model "the local model is skipped: $2"
-  return 1
-}
-
-install_llama() {
-  home=$data/llama/elelem-llama-$llama_version
-  if ! has_llama "$home"; then
-    fetch_llama "$home" "$llama_version" || reject_llama "$home" "elelem-llama did not install; see the output above" || return 1
-    llama_loads "$home" || reject_llama "$home" "llama.cpp does not load on this system; see the error above" || return 1
-  fi
-  llama_home=$home
 }
 
 needs_model() {
@@ -273,7 +231,7 @@ needs_model() {
 }
 
 pull_model() {
-  "$ruby" --disable=rubyopt -W0 -e "$(gem_paths); load \"$llama_home/bin/elelem-llama\"" -- --pull --default
+  "$ruby" --disable=rubyopt -W0 -e "$(gem_paths); load Gem.bin_path(\"elelem-llama\", \"elelem-llama\")" -- --pull --default
 }
 
 install_model() {
@@ -286,11 +244,13 @@ install_model() {
 }
 
 install_local_model() {
-  supports_llama || return 0
-  llama_version=$(latest_version elelem-llama)
-  install_llama || return 0
-  write_wrapper
-  if needs_model; then install_model; fi
+  if llama_loads; then
+    llama=yes
+    if needs_model; then install_model; fi
+  else
+    llama=no
+    skip_local_model "the local model is skipped: llama.cpp does not load on this system; see the error above"
+  fi
 }
 
 hint_old_install() {
@@ -308,7 +268,7 @@ profile_line() {
 }
 
 model_in_use() {
-  if [ ! -d "$llama_home" ]; then
+  if [ "$llama" = no ]; then
     echo none
   elif [ -n "${ELELEM_GGUF_MODEL:-}" ]; then
     echo "$ELELEM_GGUF_MODEL"
@@ -335,7 +295,7 @@ finish() {
   esac
   model=$(model_in_use)
   say "model: $model"
-  if [ "$model" = none ] && [ -d "$llama_home" ]; then
+  if [ "$model" = none ] && [ "$llama" = yes ]; then
     say "no model yet: set ELELEM_GGUF_MODEL to a .gguf file, or pick a hosted provider with -p"
   fi
   say "Ready. Run: $command"
@@ -355,7 +315,6 @@ main() {
   install_ruby
   install_shell
   adopt_old_wrapper
-  llama_home=$(previous_llama_home)
   write_wrapper
   install_local_model
   remove_stale_homes
