@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/elelem-sh/shell/compare/v0.7.0...v0.8.0) (2026-12-03)
+
+
+### Features
+
+* bundle elelem-socket for elelem --sock ([a495f1e](https://github.com/elelem-sh/shell/commit/a495f1eee5960d444ff00de57e31f09c837c216c))
+
 ## [0.7.0](https://github.com/elelem-sh/shell/compare/v0.6.0...v0.7.0) (2026-11-27)
 
 
