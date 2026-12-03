@@ -19,6 +19,14 @@ Gem::Specification.new do |spec|
   spec.metadata["homepage_uri"] = spec.homepage
   spec.metadata["source_code_uri"] = "https://github.com/elelem-sh/shell"
   spec.metadata["rubygems_mfa_required"] = "true"
+  spec.post_install_message = <<~MESSAGE
+
+    elelem▄
+
+    Run: elelem-shell
+    Docs: https://elelem.sh
+
+  MESSAGE
 
   spec.files = Dir["LICENSE.txt", "lib/**/*.rb", "exe/*"]
   spec.bindir = "exe"
