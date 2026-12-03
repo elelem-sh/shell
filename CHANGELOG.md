@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.10.0](https://github.com/elelem-sh/shell/compare/v0.9.0...v0.10.0) (2026-12-03)
+
+
+### Features
+
+* redraw socket sessions on reattach with elelem-ghostty ([f66f7fb](https://github.com/elelem-sh/shell/commit/f66f7fb79383da66f15440380b02cd1baa11ef8a))
+
+
+### Bug Fixes
+
+* drop the hosted provider example from the installer output ([5b2b258](https://github.com/elelem-sh/shell/commit/5b2b258a10b069a96c15325f15b130138216b70a))
+
 ## [0.9.0](https://github.com/elelem-sh/shell/compare/v0.8.0...v0.9.0) (2026-12-03)
 
 
