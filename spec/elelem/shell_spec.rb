@@ -19,6 +19,10 @@ RSpec.describe "elelem/shell" do
     expect(Elelem::Config.default.switches.keys.flatten).to include("--sock PATH")
   end
 
+  it "mirrors a socket session so a reattach can redraw it" do
+    expect(Elelem::Config.wrap(StringIO.new)).to be_a(Elelem::Ghostty::Mirror)
+  end
+
   it "loads elelem-mcp" do
     expect(require("elelem/mcp")).to be(false)
   end

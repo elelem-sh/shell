@@ -38,6 +38,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency "elelem-cerebras", ">= 0.1", "< 1"
   spec.add_dependency "elelem-cloudflare", ">= 0.1", "< 1"
   spec.add_dependency "elelem-gemini", ">= 0.1", "< 1"
+  spec.add_dependency "elelem-ghostty", ">= 0.1.2", "< 1"
   spec.add_dependency "elelem-github", ">= 0.1", "< 1"
   spec.add_dependency "elelem-groq", ">= 0.1", "< 1"
   spec.add_dependency "elelem-hub", ">= 0.1", "< 1"

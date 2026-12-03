@@ -10,6 +10,7 @@ require "elelem/mcp"
 require "elelem/skills"
 require "elelem/hub"
 require "elelem/socket"
+require "elelem/ghostty"
 
 module Elelem
   module Shell
