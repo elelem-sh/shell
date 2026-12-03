@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.9.0](https://github.com/elelem-sh/shell/compare/v0.8.0...v0.9.0) (2026-12-03)
+
+
+### Features
+
+* depend on elelem-llama, the default provider ([822a06a](https://github.com/elelem-sh/shell/commit/822a06ac51670bd939dc57384e42764d388f2b25))
+* greet with the wordmark after install ([5084aec](https://github.com/elelem-sh/shell/commit/5084aec23ed1247e444fbde6cb62fbe50236046a))
+
+
+### Bug Fixes
+
+* keep the gem message out of the installer output ([c4a89a2](https://github.com/elelem-sh/shell/commit/c4a89a2fa7bf51373e9e9ed1f2a786ec663a3175))
+
 ## [0.8.0](https://github.com/elelem-sh/shell/compare/v0.7.0...v0.8.0) (2026-12-03)
 
 
