@@ -157,7 +157,7 @@ latest_version() {
 
 install_gem() {
   for attempt in 1 2 3; do
-    GEM_HOME=$1 GEM_PATH=$2 "$ruby" "$(dirname "$ruby")/gem" install --norc --no-document --conservative "$3" -v "$4" &&
+    GEM_HOME=$1 GEM_PATH=$2 "$ruby" "$(dirname "$ruby")/gem" install --norc --no-document --no-post-install-message --conservative "$3" -v "$4" &&
       return 0
     [ "$attempt" = 3 ] && return 1
     warn "installing $3 $4 failed; trying again in $((attempt * 10)) s"
